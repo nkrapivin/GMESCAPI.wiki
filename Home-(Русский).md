@@ -91,4 +91,43 @@ gm_escapi_set_focus_frames(10); // adjust this please.
 
 ## Продвинутое использование & играемся с яркостью
 
-# TODO!
+Сначала вам нужно сохранить текущие настройки камеры, например так:
+```
+// получить текущие настройки камеры
+prop_values = array_create(CAPTURE_PROP_MAX);
+prop_auto = array_create(CAPTURE_PROP_MAX);
+gm_escapi_get_sys_capture_props(device); // или -1 для всех камер.
+for (var i = 0; i < CAPTURE_PROP_MAX; i++) {
+	prop_values[i] = gm_escapi_get_capture_prop(device, i);
+	prop_auto[i] = gm_escapi_is_capture_prop_auto(device, i);
+	
+	var val = string(prop_values[i] * 100) + "%";
+	if (val < 0) val = "N/A";
+	show_debug_message(val + " " + (prop_auto[i] ? "Авто" : "Вручную") + " " + gm_escapi_prop_reflection(i));
+}
+```
+
+Теперь давайте выкрутим насыщенность на 100%:
+```
+// выкручиваем насыщенность
+// все опции записи имеют значение от 0 до 1
+// чтобы получить значение в процентах (0-100%) умножьте значение на 100
+gm_escapi_set_capture_prop(device, CAPTURE_SATURATION, 1, false, false);
+```
+
+Ну и вообще можете ставить что хотите, только убедитесь что вас хотя бы видно :D
+
+Не забудьте потом либо перед выходом из игры, либо из вашей менюшки, вернуть всё назад:
+```
+show_debug_message("восстанавливаем настройки...");
+for (var i = 0; i < CAPTURE_PROP_MAX; i++) {
+	gm_escapi_set_capture_prop(device, i, prop_values[i], prop_auto[i], false);
+}
+
+// обычно настройки применяются после взятия снимка
+// но у нас особая ситуация, нам нужно принять изменение без всяких снимков
+// и эта функция как раз для этого. (но лампочка всё равно моргнёт)
+gm_escapi_set_sys_capture_props(device);
+```
+
+Собсна всё, между сохранением и восстановлением можете творить магию.
