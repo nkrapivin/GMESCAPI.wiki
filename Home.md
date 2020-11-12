@@ -1,5 +1,7 @@
 # Welcome to the GMESCAPI wiki!
 
+Read this first, please https://github.com/nkrapivin/GMESCAPI/wiki/Generic-Docs
+
 Here I'll explain how to use the GMESCAPI extension.
 
 Let's suppose you've already imported the extension into your project and made an object.
