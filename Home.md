@@ -89,4 +89,50 @@ It means that the camera will make 10 pictures, instead of one, and return the 1
 
 ## Advanced Usage & Camera Properties
 
-# TODO!
+At first, you need to save the current settings, just so you can set them back when you're done:
+```
+// get current camera options
+prop_values = array_create(CAPTURE_PROP_MAX);
+prop_auto = array_create(CAPTURE_PROP_MAX);
+gm_escapi_get_sys_capture_props(device); // or -1 to fill all attributes for all devices.
+for (var i = 0; i < CAPTURE_PROP_MAX; i++) {
+	prop_values[i] = gm_escapi_get_capture_prop(device, i);
+	prop_auto[i] = gm_escapi_is_capture_prop_auto(device, i);
+	
+	var val = string(prop_values[i] * 100) + "%";
+	if (val < 0) val = "N/A";
+	show_debug_message(val + " " + (prop_auto[i] ? "Auto" : "Manual") + " " + gm_escapi_prop_reflection(i));
+}
+```
+
+This will save the settings in prop_values and prop_auto arrays.
+
+Then, let's uhhhhh, set the saturation to 100%, why not?
+Use your imagination, imagine what would you want to set.
+```
+// set our saturation to the highest level
+// properties are (0-1)
+// to get the percentage value (0-100%) multiply value by 100
+gm_escapi_set_capture_prop(device, CAPTURE_SATURATION, 1, false, false);
+
+// remember that capture params will only apply when you'll actually take a frame
+// or you can use gm_escapi_set_sys_capture_props to set them anyway
+```
+
+Now you can take pictures, and enjoy the 100% saturation. (lol)
+
+When you're done, remember to restore the settings back.
+
+```
+show_debug_message("Restoring properties...");
+for (var i = 0; i < CAPTURE_PROP_MAX; i++) {
+	gm_escapi_set_capture_prop(device, i, prop_values[i], prop_auto[i], false);
+}
+
+// the capture parameters are usually applied when you're taking a frame
+// but here we have a special situation, we need to apply capture params without taking any frames
+// so this function comes in handy.
+gm_escapi_set_sys_capture_props(device);
+```
+
+That's it, for more info read the "Generic Docs".
