@@ -22,8 +22,12 @@ I made a helper function `gm_escapi_offset` that can calculate the buffer size n
 
 You use it like so:
 ```
-buf = buffer_create(gm_escapi_offset(width, height, 1), buffer_fixed, 4);
+buf = buffer_create(gm_escapi_offset(width, height, 1), buffer_fixed, 1);
 ```
+
+***Due to GM:S 1.4 being a buggy mess, the buffer align MUST BE ALWAYS SET TO 1.***
+
+***Oh, and use scr_set_surface instead of buffer_set_surface, it is included in the extension assets.***
 
 The last argument is how many frames you want to store, we only want one.
 
